@@ -9,6 +9,8 @@
 | [jpan-dev-conventions](./skills/jpan-dev-conventions/SKILL.md) | commit、開 PR、審查合併、派子代理、寫文件、回報與引用、不可逆或公開的動作之前 | repo 規則優先、不加 AI 署名、一個 PR 一個 commit、批准與安全、派工與審查（含模型分級）、查證與來源、文件寫法、任務追蹤（附 `TASKS.local.md` 範本）；`references/` 放供應商模型文件連結與工具專屬備註（Claude Code） |
 | [jpan-quant-research](./skills/jpan-quant-research/SKILL.md) | 設計實驗、測試因子或策略、寫回測或特徵程式、回報研究結果之前 | 事前登錄與試驗計數、忠於原方法、前視與時間戳、成交真實性 |
 
+Claude Code plugin 另附模型分級的子代理（`agents/`，名稱為 `agent-skills:tier-routine` 等），見 [references/claude-code.md](./skills/jpan-dev-conventions/references/claude-code.md)。
+
 repo 的 `AGENTS.md` 放該 repo 專屬的規定（批准者、上限、標籤、語言），與技能不同時以 `AGENTS.md` 為準。必須每次生效的規則（例如不加 AI 署名）也應寫進 `AGENTS.md`，因為技能要由模型決定是否載入。
 
 ## 安裝
