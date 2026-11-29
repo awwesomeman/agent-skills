@@ -8,6 +8,8 @@
 - [子代理啟動時載入的內容](https://code.claude.com/docs/en/sub-agents#what-loads-at-startup)：Explore、Plan 不載入專案指令檔；派它們時把規則寫進 prompt
 - [子代理檔頭](https://code.claude.com/docs/en/sub-agents)：`.claude/agents/*.md` 寫 `model` 與 `effort`，作為專案的模型對應；雲端 session 在 prompt 寫明模型與 effort
 - 子代理的 worktree 用 Agent 工具的 `isolation: "worktree"`（同上頁），沒有改動會自動清掉
+- `isolation: "worktree"` 把 worktree 建在 session 所在 repo 的 `.claude/worktrees/`（[Worktrees](https://code.claude.com/docs/en/worktrees#isolate-subagents-with-worktrees)）；子代理改別的 repo 時，先在那個 repo 建 worktree（`git -C <repo> worktree add <repo>/.claude/worktrees/<name> -b <branch> origin/main`），再把路徑給子代理
+- 模型分級由本 plugin 的子代理實作（定義在 plugin 的 `agents/`）：`agent-skills:tier-routine`（預設）、`agent-skills:tier-mechanical`（往下調）、`agent-skills:tier-deep`（最強模型）、`agent-skills:tier-critical`（高風險類別）、`agent-skills:second-opinion`（第二意見）、`agent-skills:researcher`（主題研究）
 - 遠端已刪的分支與其 worktree 用 `/clean_gone`，由 `commit-commands` plugin 提供
 
 ## 指令
@@ -15,7 +17,7 @@
 [Commands](https://code.claude.com/docs/en/commands)：
 
 - `/code-review`：審查
-- `/usage`：用量
+- `/usage`：用量；repo 沒定門檻時，週用量過七成最多 2 個子代理、只做阻擋項，過八成五停止派工
 
 ## 雲端 session
 
