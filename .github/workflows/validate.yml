@@ -27,6 +27,23 @@ jobs:
           done < <(find skills -name SKILL.md -exec dirname {} \; | sort)
           exit $status
 
+      # claude.ai syncs the marketplace only when a merged PR bumps the plugin
+      # version, and Claude Code updates a versioned plugin only when it changes.
+      - name: Require a version bump when skills change
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git fetch -q --depth=1 origin "$BASE_REF"
+          git diff --quiet FETCH_HEAD HEAD -- skills && exit 0
+          base=$(git show FETCH_HEAD:.claude-plugin/plugin.json | jq -r '.version // "0.0.0"')
+          head=$(jq -r '.version // ""' .claude-plugin/plugin.json)
+          newest=$(printf '%s\n%s\n' "$base" "$head" | sort -V | tail -1)
+          if [ -z "$head" ] || [ "$head" = "$base" ] || [ "$newest" != "$head" ]; then
+            echo "::error file=.claude-plugin/plugin.json::skills/ changed; raise version above $base"
+            exit 1
+          fi
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22

@@ -38,6 +38,8 @@ claude plugin install agent-skills@awwesomeman --scope project   # 專案：在�
 
 在 session 內也可用 `/plugin marketplace add ...`、`/plugin install ...`。技能以 `/agent-skills:jpan-dev-conventions` 等名稱呼叫。
 
+雲端 session 與 claude.ai 讀帳號上的 plugin：在 claude.ai 的 Plugins 加入 `awwesomeman/agent-skills` marketplace，再加入 agent-skills plugin，會同步到所有登入同一帳號的 Claude Code（名稱為 `agent-skills@synced`；本機另以 CLI 裝了同名 plugin 時，以本機的為準）。
+
 ### 其他 Agent
 
 [`npx skills`](https://github.com/vercel-labs/skills) 可安裝到 Codex、Gemini CLI、Cursor、GitHub Copilot、Antigravity 等支援 Agent Skills 的工具，依各工具的規定放到對應目錄：
@@ -77,7 +79,7 @@ npx skills add awwesomeman/agent-skills@vX.Y.Z
 
 ### 更新
 
-plugin 不宣告固定的 `version`，`main` 上每個新 commit 都算新版本。
+版本號在 `.claude-plugin/plugin.json` 的 `version`，穩定前用 0.x。改到 `skills/` 的 PR 要遞增版本號，CI 會檢查；Claude Code 只在版本號變了才更新，claude.ai 的 marketplace 也只在合併的 PR 遞增版本號時自動同步。
 
 ```bash
 # Claude Code：先更新 marketplace，再更新 plugin；在 session 內執行 /reload-plugins 或重開 session 生效
