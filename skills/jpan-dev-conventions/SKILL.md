@@ -10,7 +10,7 @@ description: 覆蓋工具預設行為的開發慣例。在 commit、開 PR 或 i
 - repo 的 `AGENTS.md`／`CONTRIBUTING` 優先於本檔；已規定的政策直接照做，不再詢問
 - 本檔留空的值（批准者）由 repo 提供；並行上限 N 本檔有預設（§5），repo 可覆寫
 - 能從 repo 檔案、歷史或分支名推斷的自己推斷；推斷不出且會影響結果才詢問
-- 回覆使用專案 `AGENTS.md` 指定的語言；先講結論、簡潔，不短到需要追問
+- 回覆使用專案 `AGENTS.md` 指定的語言；先講結論，只寫讀者需要的：結論、要他決定或動手的事、風險與取捨；過程與已知背景省略，但保留理解所需的理由，不短到需要追問
 - 專案沒有 `AGENTS.md` 時，照 [examples/AGENTS-template.md](./examples/AGENTS-template.md) 建立，批准清單與語言向使用者確認
 - 工具專屬的做法放在 `references/`；使用 Claude Code 時另讀 [references/claude-code.md](./references/claude-code.md)
 - 進度與待辦以 issue（與 `TASKS.local.md`，有的話）為準；agent 記憶只放規則檔、issue 都沒有的背景（使用者偏好、參考位置、決定的理由）
