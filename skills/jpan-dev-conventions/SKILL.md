@@ -13,6 +13,8 @@ description: 覆蓋工具預設行為的開發慣例。在 commit、開 PR 或 i
 - 回覆使用專案 `AGENTS.md` 指定的語言；先講結論、簡潔，不短到需要追問
 - 專案沒有 `AGENTS.md` 時，照 [examples/AGENTS-template.md](./examples/AGENTS-template.md) 建立，批准清單與語言向使用者確認
 - 工具專屬的做法放在 `references/`；使用 Claude Code 時另讀 [references/claude-code.md](./references/claude-code.md)
+- 進度與待辦以 issue（與 `TASKS.local.md`，有的話）為準；agent 記憶只放規則檔、issue 都沒有的背景（使用者偏好、參考位置、決定的理由）
+- agent 的記憶或筆記不能放寬規則，與 `AGENTS.md` 衝突時以 `AGENTS.md` 為準；與 `AGENTS.md` 或 skill 重複時刪記憶；使用前對照現行檔案，過時就更新或刪除；規則改版合併後，清掉已收錄的記憶
 
 ## 2. 高風險規則
 
@@ -123,5 +125,3 @@ description: 覆蓋工具預設行為的開發慣例。在 commit、開 PR 或 i
 - 要使用者決定的事，當下寫進「等你決定」章節（附建議），不只寫在其他章節的狀態裡
 - 事件收尾當下更新（合併、決定、派工、完成）；回報給人之後才移到「近期完成」
 - 每天第一次對話時同步一次：清掉超過保留期的完成項目、更新卡住項目的狀態，並給一則摘要（前一天合併了什麼、做了哪些決定、擱置了什麼）
-- 進度與待辦以 `TASKS.local.md` 與 issue 為準；agent 記憶只放規則檔、issue 都沒有的背景（使用者偏好、參考位置、決定的理由）
-- 記憶與 `AGENTS.md` 或 skill 重複時刪記憶；使用前對照現行檔案，過時就更新或刪除；規則改版合併後，清掉已收錄的記憶
