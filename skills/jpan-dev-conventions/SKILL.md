@@ -75,7 +75,7 @@ description: 覆蓋工具預設行為的開發慣例。在 commit、開 PR 或 i
   - 模型沒有思考程度參數時，依序改用推理預算、推理型版本；都沒有就在 prompt 要求列出假設、逐項驗證、找反例
   - 審查者的模型與思考程度不低於實作者
   - 卡住時（修兩輪仍不對、取捨定不下來、審查意見互相矛盾）找另一個模型討論方案或審查程式，可行時換供應商；先用預設思考程度，再依上列調整；算進審查人數
-  - 各專案在 `AGENTS.md` 或工具設定寫出預設、往下調、最強模型、思考程度上限、第二意見、高風險類別的實際對應；換模型只改那裡；可用的模型與思考程度參數查 [references/model-providers.md](./references/model-providers.md)；Claude Code 的對應由本 plugin 的子代理提供（`agent-skills:tier-routine` 等，見 [references/claude-code.md](./references/claude-code.md)）
+  - 各專案在 `AGENTS.md` 或工具設定寫出預設、往下調、最強模型、思考程度上限、第二意見、高風險類別的實際對應；換模型只改那裡；可用的模型與思考程度參數查 [references/model-providers.md](./references/model-providers.md)；Claude Code 的做法見 [references/claude-code.md](./references/claude-code.md)
 - 合併前須經獨立審查的類別以 repo 為準；repo 沒列時用：schema 遷移、資料語意、部署與基礎設施、動到錢或併發、改變寫入資料或核心行為的程式；其他只靠 CI
 - 審查者用新的子代理或新的 session，沒參與撰寫，拿程式碼、不拿實作者的結論；結論明寫「放對位置」與「沒有用不到的參數或抽象」
 - CI 跑過的不重跑；修正只給原審查者重看一輪；非阻擋項開 issue 擱置

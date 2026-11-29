@@ -6,7 +6,7 @@
 
 - [AGENTS.md 載入規則](https://code.claude.com/docs/en/memory#agents-md)：有 `CLAUDE.md` 或 `CLAUDE.local.md` 時不載入 `AGENTS.md`；repo 只放 `AGENTS.md`
 - [子代理啟動時載入的內容](https://code.claude.com/docs/en/sub-agents#what-loads-at-startup)：Explore、Plan 不載入專案指令檔；派它們時把規則寫進 prompt
-- [子代理檔頭](https://code.claude.com/docs/en/sub-agents)：模型分級預設由本 plugin 的子代理提供（定義在 plugin 的 `agents/`，名稱為 `agent-skills:<name>`）：`tier-routine`（預設）、`tier-mechanical`（往下調）、`tier-deep`（最強模型）、`tier-critical`（高風險類別）、`second-opinion`（第二意見）、`researcher`（主題研究）；專案要不同的對應時才在 `.claude/agents/*.md` 另寫 `model` 與 `effort`；雲端 session 在 prompt 寫明模型與 effort
+- [子代理檔頭](https://code.claude.com/docs/en/sub-agents)：專案在自己的 `.claude/agents/*.md` 檔頭以 `model` 與 `effort` 寫出各分級的模型與思考程度；雲端 session 在 prompt 寫明模型與 effort
 - 子代理的 worktree 用 Agent 工具的 `isolation: "worktree"`（同上頁），沒有改動會自動清掉
 - `isolation: "worktree"` 把 worktree 建在 session 所在 repo 的 `.claude/worktrees/`（[Worktrees](https://code.claude.com/docs/en/worktrees#isolate-subagents-with-worktrees)）；子代理改別的 repo 時，先在那個 repo 建 worktree（`git -C <repo> worktree add <repo>/.claude/worktrees/<name> -b <branch> origin/main`），再把路徑給子代理
 - 遠端已刪的分支與其 worktree 用 `/clean_gone`，由 `commit-commands` plugin 提供
