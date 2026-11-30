@@ -27,4 +27,4 @@
 
 ## 不加 AI 署名
 
-settings 的 `attribution` 設為 `{"commit": "", "pr": "", "sessionUrl": false}`，工具就不再加署名與 session 連結。`attribution` 可放任何設定檔；建議 commit 在 repo 的 `.claude/settings.json`，單一 repo 的雲端 session 也會讀（[官方說明](https://code.claude.com/docs/en/settings#settings-in-cloud-sessions)）。規則文字只補機制管不到的部分。
+由使用者（不是 agent，agent 不改權限設定）把 settings 的 `attribution` 設為 `{"commit": "", "pr": "", "sessionUrl": false}`，工具就不再加署名與 session 連結。`attribution` 可放任何設定檔；建議 commit 在 repo 的 `.claude/settings.json`，單一 repo 的雲端 session 也會讀（[官方說明](https://code.claude.com/docs/en/settings#settings-in-cloud-sessions)）。規則文字只補機制管不到的部分。

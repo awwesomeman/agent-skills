@@ -1,6 +1,6 @@
 # TASKS.local.md 模板
 
-把下方區塊複製到 repo 根目錄的 `TASKS.local.md`，並把該檔加入 `.gitignore`。
+把下方區塊複製到 repo 根目錄的 `TASKS.local.md`，並把該檔加入 `.git/info/exclude`（個人的本機排除；`.gitignore` 放全體貢獻者共用的規則）；repo 的 `.gitignore` 已列出時不必。
 標題可依專案 `AGENTS.md` 指定的語言翻譯；章節編號保持不變。
 
 ```markdown

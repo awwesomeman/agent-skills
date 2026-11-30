@@ -1,0 +1,22 @@
+name: tag
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # README promises `vX.Y.Z` tags; the plugin version is their only source.
+      - name: Tag the plugin version when the tag is missing
+        run: |
+          tag="v$(jq -r .version .claude-plugin/plugin.json)"
+          git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null && exit 0
+          git tag "$tag"
+          git push origin "$tag"
