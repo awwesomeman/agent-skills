@@ -27,6 +27,7 @@ description: 覆蓋工具預設行為的開發慣例。在 commit、開 PR 或 i
 ## 3. Git 與 PR
 
 - 標題照 repo 既有的 commit 格式；沒有既有格式時用 Conventional Commits、小寫祈使句；body 是短段落：原本哪裡錯、為什麼要緊、做了什麼、刻意沒動什麼，不列檔案
+- 版本照 SemVer；1.0 前不相容的改動升 MINOR、相容的修正升 PATCH；repo 可在 `AGENTS.md` 另訂
 - commit body 用 `Refs #N`；`Closes #N` 只寫在 PR 內文；只在 repo 採 DCO 時加 sign-off
 - 只 `git add` 自己改的檔，不用 `git add -A`；公開 repo 的 author 與 committer 用 GitHub noreply email
 - 小事（一個 PR 做完、不需討論、排程或等人決定）直接開 PR、不開 issue，原因寫在 PR 內文；新增表或公開函式時，PR 內文寫明誰會讀它
