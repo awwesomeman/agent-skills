@@ -11,11 +11,10 @@
 
 ## OpenAI Codex CLI
 
-- 非互動派工：`codex exec -C <工作目錄> -m <模型> -c model_reasoning_effort=<層級> -s <沙盒> -o <檔案> "<prompt>"`；`-o` 把最後一則訊息寫進檔案（[Non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode)）
+- 非互動派工：`codex exec -C <工作目錄> -m <模型> -c model_reasoning_effort=<層級> -s <沙盒> -o <檔案> "<prompt>" < /dev/null`；`-o` 把最後一則訊息寫進檔案；stdin 沒關時會等額外輸入而不開始，背景執行一定要接 `< /dev/null`（[Non-interactive mode](https://learn.chatgpt.com/docs/non-interactive-mode)）
 - `-c` 在 `codex --help` 標為 deprecated；不能用時，把設定寫進 `$CODEX_HOME/<名稱>.config.toml`，以 `-p <名稱>` 疊加
-- 沙盒 `-s`：`read-only`（`codex exec` 的預設，審查與第二意見用）、`workspace-write`（可寫工作目錄與暫存目錄，預設不開網路，實作用）、`danger-full-access`（不用）（[Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security)）
-- 官方文件只描述沙盒對寫入與網路的限制，沒有保證擋讀檔；工作目錄不放憑證檔
-- 不用 `--dangerously-bypass-approvals-and-sandbox`
+- 沙盒 `-s` 有 `read-only`（`codex exec` 的預設）、`workspace-write`（可寫工作目錄與暫存目錄，預設不開網路）、`danger-full-access`（停用沙盒）三種模式（[Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security)）
+- `read-only` 與 `workspace-write` 限制寫入與網路，不限制讀取。Codex 仍可讀取 worktree 外的檔案。派工、憑證與禁用旗標見各 repo 的 `AGENTS.md`
 - 思考程度：`model_reasoning_effort` 的值有 `low`、`medium`、`high`、`xhigh`（介面稱 Extra high）、`max`、`ultra`，可用的依模型與客戶端而定（[Configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference)）；`codex debug models` 列出本機版本各模型支援的層級與預設值，未指定時用模型的預設
 - Persistent：官方文件只寫桌面 app 的 ∞ 按鈕，以及 API 中與固定思考程度互斥的 beta 設定（[Persistent reasoning](https://developers.openai.com/api/docs/guides/persistent-reasoning)）；CLI 的模型清單把 `persistent` 列為思考程度的一個值，用前以 `codex debug models` 確認，且會用掉多得多的額度
 

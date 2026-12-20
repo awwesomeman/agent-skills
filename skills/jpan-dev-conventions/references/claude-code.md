@@ -7,7 +7,7 @@
 - [AGENTS.md 載入規則](https://code.claude.com/docs/en/memory#agents-md)：有 `CLAUDE.md` 或 `CLAUDE.local.md` 時不載入 `AGENTS.md`；repo 只放 `AGENTS.md`
 - [子代理啟動時載入的內容](https://code.claude.com/docs/en/sub-agents#what-loads-at-startup)：Explore、Plan 不載入專案指令檔；派它們時把規則寫進 prompt
 - 子代理的模型與思考程度怎麼設見 [agent-tools.md](./agent-tools.md)
-- 子代理的 worktree 用 Agent 工具的 `isolation: "worktree"`（同上頁），沒有改動會自動清掉
+- 子代理的 worktree 用 Agent 工具的 `isolation: "worktree"`（[Subagents](https://code.claude.com/docs/en/sub-agents)），沒有改動會自動清掉
 - `isolation: "worktree"` 把 worktree 建在 session 所在 repo 的 `.claude/worktrees/`（[Worktrees](https://code.claude.com/docs/en/worktrees#isolate-subagents-with-worktrees)）；子代理改別的 repo 時，先在那個 repo 建 worktree（`git -C <repo> worktree add <repo>/.claude/worktrees/<name> -b <branch> origin/main`），再把路徑給子代理
 - 遠端已刪的分支與其 worktree 用 `/clean_gone`，由 `commit-commands` plugin 提供
 
