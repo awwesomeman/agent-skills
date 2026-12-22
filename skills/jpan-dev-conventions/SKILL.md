@@ -79,7 +79,7 @@ description: 覆蓋工具預設行為的開發慣例。在 commit、開 PR 或 i
   - 模型沒有思考程度參數時，依序改用推理預算、推理型版本；都沒有就在 prompt 要求列出假設、逐項驗證、找反例
   - 審查者的模型與思考程度不低於實作者
   - 卡住時（修兩輪仍不對、取捨定不下來、審查意見互相矛盾）找另一個模型討論方案或審查程式，可行時換供應商；先用預設思考程度，再依上列調整；算進審查人數
-  - 各專案在 `AGENTS.md` 或工具設定寫出預設、往下調、最強模型、思考程度上限、第二意見、高風險類別的實際對應；換模型只改那裡；可用的模型與思考程度參數查 [references/model-providers.md](./references/model-providers.md)；各工具（Claude Code、Codex CLI、agy）派工時怎麼指定見 [references/agent-tools.md](./references/agent-tools.md)
+  - 各專案在 `AGENTS.md` 或工具設定寫出預設、往下調、最強模型、思考程度上限、第二意見、高風險類別的實際對應；換模型只改那裡；模型換版後，同一級的思考量不一定相同，先沿用原設定，實際工作顯示過深或不足再調；可用的模型與思考程度參數查 [references/model-providers.md](./references/model-providers.md)；各工具（Claude Code、Codex CLI、agy）派工時怎麼指定見 [references/agent-tools.md](./references/agent-tools.md)
 - 合併前須經獨立審查的類別以 repo 為準；repo 沒列時用：schema 遷移、資料語意、部署與基礎設施、動到錢或併發、改變寫入資料或核心行為的程式；其他只靠 CI；repo 沒有 CI 時，所有改動都由一位獨立審查者審查
 - 規則只寫角色（實作、讀 diff 的審查、執行驗證、第二意見）與判準；角色由哪個工具、模型與思考程度擔任，只寫在專案的一張對照表，換主力工具或供應商只改那張表
 - 讀 diff 的審查者與實作者使用不同的工具或模型系列，可行時換供應商；執行驗證只跑測試與重現、不做取捨判斷，不受此限

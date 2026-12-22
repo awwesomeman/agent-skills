@@ -5,6 +5,7 @@
 ## Claude Code
 
 - 子代理定義在 `.claude/agents/*.md`；專案在檔頭以 `model`（別名如 `opus`、`sonnet`，或完整模型 id）與 `effort` 寫出各分級的預設（[Subagents](https://code.claude.com/docs/en/sub-agents)）
+- 別名指向哪一版由 Claude Code 的版本與供應商決定（[Model configuration](https://code.claude.com/docs/en/model-config)）；新模型推出後，先 `claude update` 再開新 session，舊版的別名仍指向前一版。實際用到的模型看 `claude -p "ok" --model <別名> --output-format json` 的 `modelUsage`
 - 單次派工以 Agent 工具的 `model`（只收別名）與 `effort` 參數覆寫檔頭；環境變數 `CLAUDE_CODE_EFFORT_LEVEL` 優先於兩者（同上頁）
 - 思考程度：`low`、`medium`、`high`、`xhigh`、`max`，可用的依模型而定
 - 雲端 session 在 prompt 寫明模型與 effort
