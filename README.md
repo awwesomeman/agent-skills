@@ -7,7 +7,7 @@
 | Skill | 何時載入 | 內容 |
 |-------|----------|------|
 | [jpan-dev-conventions](./skills/jpan-dev-conventions/SKILL.md) | commit、開 PR、審查合併、派子代理、寫文件、回報與引用、不可逆或公開的動作之前 | repo 規則優先、不加 AI 署名、一個 PR 一個 commit、批准與安全、派工與審查（含模型分級）、查證與來源、文件寫法、任務追蹤（附 `TASKS.local.md` 範本）；`references/` 放供應商模型文件連結、各派工工具（Claude Code、Codex CLI、agy）指定模型與思考程度的方法，以及 Claude Code 的工具備註 |
-| [jpan-quant-research](./skills/jpan-quant-research/SKILL.md) | 設計實驗、測試因子或策略、寫回測或特徵程式、回報研究結果之前 | 事前登錄與試驗計數、忠於原方法、前視與時間戳、成交真實性 |
+| [jpan-quant-research](./skills/jpan-quant-research/SKILL.md) | 設計實驗、測試因子或策略、寫回測或特徵程式、回報研究結果之前 | 訊號與策略分兩層、硬規則（時點與資料、成交與成本、試驗與判定）、四關、忠於原方法 |
 
 repo 的 `AGENTS.md` 放該 repo 專屬的規定（批准者、上限、標籤、語言），與技能不同時以 `AGENTS.md` 為準。必須每次生效的規則（例如不加 AI 署名）也應寫進 `AGENTS.md`，因為技能要由模型決定是否載入。
 
