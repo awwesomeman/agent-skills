@@ -132,7 +132,7 @@ description: 覆蓋工具預設行為的開發慣例。在 commit、開 PR 或 i
 ## 9. 任務追蹤（TASKS.local.md）
 
 - 只在 repo 根目錄已有 `TASKS.local.md` 時適用；排除寫在 `.git/info/exclude`，不寫進 `.gitignore`；改之前先重讀；範本見 [examples/tasks-template.md](./examples/tasks-template.md)
-- `TASKS.local.md` 是唯一的本機工作檔，不另開其他 `*.local.*` 檔（工具自己的設定檔除外）：計畫與設計寫成 issue，長期清單與筆記進所屬 repo 並 commit，會重複用的腳本 commit，只用一次的腳本與中間輸出放暫存目錄
+- `TASKS.local.md` 是唯一的本機工作檔，不另開其他 `*.local.*` 檔（工具自己的設定檔與 repo `AGENTS.md` 列明的除外）：計畫與設計寫成 issue，長期清單與筆記進所屬 repo 並 commit，會重複用的腳本 commit，只用一次的腳本與中間輸出放暫存目錄
 - 要追蹤的事以 issue／PR 為準，這裡只放總表與次要事項
 - 編號用「章節.序號」，序號遞增、不重排、不重用；每列有「主題」欄（詞彙寫在檔頭，由 repo 定，例如子系統或模組），章節內依主題分組，同主題內最新的放最上面
 - 要使用者決定的事，當下寫進「等你決定」章節（附建議），不只寫在其他章節的狀態裡
