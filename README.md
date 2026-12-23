@@ -13,7 +13,7 @@ repo 的 `AGENTS.md` 放該 repo 專屬的規定（批准者、上限、標籤�
 
 ## 安裝
 
-用 [`npx skills`](https://github.com/vercel-labs/skills) 安裝，所有工具（包括 Claude Code）共用同一種方式：
+用 [`npx skills`](https://github.com/vercel-labs/skills) 安裝，所有工具共用同一種方式：
 
 ```bash
 npx skills add awwesomeman/agent-skills -g    # 全域：所有專案都載入，個人慣用的技能裝這裡
