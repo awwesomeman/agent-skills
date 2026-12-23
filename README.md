@@ -20,11 +20,10 @@ npx skills add awwesomeman/agent-skills -g    # 全域：所有專案都載入�
 npx skills add awwesomeman/agent-skills       # 專案：在專案根目錄執行，可隨 repo 共享給協作者
 ```
 
-- 不加 `-a` 時，自動偵測已安裝的工具或互動選擇；要指定工具就加 `-a`，可重複，例如 `-a claude-code -a codex`
-- 不加 `-g` 也不加 `-y` 時，會互動詢問範圍
-- 技能放到各工具規定的目錄，沒有自訂路徑的選項：專案範圍多數工具共用 `.agents/skills/`，Claude Code 為 `.claude/skills/`；全域路徑各工具不同（例如 Codex `~/.agents/skills/`、Claude Code `~/.claude/skills/`、Antigravity `~/.gemini/config/skills/`），完整對照見 [skills 的 agent 清單](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
-- 預設以 symlink 指向一份共用副本，更新一次所有工具都生效；要各自複製加 `--copy`
-- Claude Code 執行 `/reload-skills` 或重開 session 生效
+- **裝到哪些工具**：不加 `-a` 時，自動偵測已安裝的工具或互動選擇；要指定就加 `-a`，可重複，例如 `-a claude-code -a codex`
+- **存放位置**：全域只存一份在 `~/.agents/skills/`。Codex、Antigravity CLI、Gemini CLI 等直接讀這裡；Claude Code 等讀自己目錄的工具，由安裝指令建立 symlink（例如 `~/.claude/skills/`）指過去。各工具的路徑見 [skills 的 agent 清單](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
+- **之後才安裝的工具**：讀自己目錄的，要再執行一次安裝指令並以 `-a` 指定
+- **生效**：安裝或更新後重開 session；Claude Code 也可執行 `/reload-skills`
 
 ### 只裝特定 skill
 
@@ -45,8 +44,10 @@ npx skills add awwesomeman/agent-skills@vX.Y.Z
 
 ### 更新
 
+更新共用的那一份，以 symlink 連過去的工具一起生效：
+
 ```bash
-npx skills check
+npx skills check     # 只檢查有沒有新版
 npx skills update
 ```
 
