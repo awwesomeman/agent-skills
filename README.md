@@ -13,20 +13,62 @@ repo 的 `AGENTS.md` 放該 repo 專屬的規定（批准者、上限、標籤�
 
 ## 安裝
 
-兩種範圍：
-
-- **全域**：所有專案都載入，個人慣用的技能裝這裡
-- **專案**：只在該專案載入，設定可隨 repo 共享給協作者
-
-### Claude Code
+用 [`npx skills`](https://github.com/vercel-labs/skills) 安裝，所有工具（包括 Claude Code）共用同一種方式：
 
 ```bash
-claude plugin marketplace add awwesomeman/agent-skills
+npx skills add awwesomeman/agent-skills -g    # 全域：所有專案都載入，個人慣用的技能裝這裡
+npx skills add awwesomeman/agent-skills       # 專案：在專案根目錄執行，可隨 repo 共享給協作者
+```
+
+- 不加 `-a` 時，自動偵測已安裝的工具或互動選擇；要指定工具就加 `-a`，可重複，例如 `-a claude-code -a codex`
+- 不加 `-g` 也不加 `-y` 時，會互動詢問範圍
+- 技能放到各工具規定的目錄，沒有自訂路徑的選項：專案範圍多數工具共用 `.agents/skills/`，Claude Code 為 `.claude/skills/`；全域路徑各工具不同（例如 Codex `~/.agents/skills/`、Claude Code `~/.claude/skills/`、Antigravity `~/.gemini/config/skills/`），完整對照見 [skills 的 agent 清單](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
+- 預設以 symlink 指向一份共用副本，更新一次所有工具都生效；要各自複製加 `--copy`
+- Claude Code 執行 `/reload-skills` 或重開 session 生效
+
+### 只裝特定 skill
+
+預設安裝 repo 內所有 skill；`--skill`（`-s`）指定名稱，可重複，`--list`（`-l`）只列出、不安裝：
+
+```bash
+npx skills add awwesomeman/agent-skills --list
+npx skills add awwesomeman/agent-skills --skill jpan-dev-conventions -g
+```
+
+### 固定版本
+
+發版以 `vX.Y.Z` 打 tag，需要可重現的環境時固定 tag：
+
+```bash
+npx skills add awwesomeman/agent-skills@vX.Y.Z
+```
+
+### 更新
+
+```bash
+npx skills check
+npx skills update
+```
+
+### 從舊版腳本改用現行安裝
+
+舊版的 `git`、`python`、`quant`、`skill-creator` 技能與 `install.sh` 系列腳本已移除，內容濃縮進上面兩個技能。用 `install.sh` 或 `remote-install.sh` 裝過的，從各工具的 skills 目錄刪除這四個技能與 `.agent-skills` 標記目錄，再照上方重裝。
+
+## 以 Claude Code plugin 安裝（選用）
+
+只使用 Claude Code，並且要用 plugin 管理，或要透過 claude.ai 帳號同步到雲端 session 時，才改用這個方式。
+
+- **其他工具讀不到**：plugin 是 Claude Code 專屬的格式，裝成全域（`--scope user`）也只對 Claude Code 生效
+- **與 `npx skills` 擇一**：兩種都裝時，同一個技能會以 `jpan-dev-conventions` 與 `agent-skills:jpan-dev-conventions` 兩個名稱[同時載入](https://code.claude.com/docs/en/skills)，版本可能不同。改用 `npx skills` 前先執行 `claude plugin uninstall agent-skills@awwesomeman`
+- **不能只裝其中一個 skill**：plugin 只能整個啟用或停用（見 [Install and manage plugins](https://code.claude.com/docs/en/discover-plugins)）
+
+```bash
+claude plugin marketplace add awwesomeman/agent-skills           # 固定版本時在後面加 #vX.Y.Z
 claude plugin install agent-skills@awwesomeman                   # 全域（預設 --scope user）
 claude plugin install agent-skills@awwesomeman --scope project   # 專案：在專案根目錄執行
 ```
 
-`--scope` 只決定啟用設定寫在哪個設定檔，不接受路徑；plugin 檔案一律存放在 `~/.claude/plugins/cache/`。
+`--scope` 決定啟用設定寫在哪個設定檔，不接受路徑：
 
 | `--scope` | 寫入 | 生效範圍 |
 |---|---|---|
@@ -34,71 +76,20 @@ claude plugin install agent-skills@awwesomeman --scope project   # 專案：在�
 | `project` | 目前專案的 `.claude/settings.json` | 該專案，隨 repo commit，協作者開啟時會提示安裝 |
 | `local` | 目前專案的 `.claude/settings.local.json` | 該專案、只有自己，不 commit |
 
-安裝或更新後執行 `/reload-plugins` 或重開 session 生效。
-
-在 session 內也可用 `/plugin marketplace add ...`、`/plugin install ...`。技能以 `/agent-skills:jpan-dev-conventions` 等名稱呼叫。
-
-雲端 session 與 claude.ai 讀帳號上的 plugin：在 claude.ai 的 Plugins 加入 `awwesomeman/agent-skills` marketplace，再加入 agent-skills plugin，會同步到所有登入同一帳號的 Claude Code（名稱為 `agent-skills@synced`；本機另以 CLI 裝了同名 plugin 時，以本機的為準）。
-
-### 其他 Agent
-
-[`npx skills`](https://github.com/vercel-labs/skills) 可安裝到 Codex、Gemini CLI、Cursor、GitHub Copilot、Antigravity 等支援 Agent Skills 的工具，依各工具的規定放到對應目錄：
+更新時先更新 marketplace，再更新 plugin；第三方 marketplace 預設不自動更新，可在 `/plugin` > Marketplaces 開啟：
 
 ```bash
-npx skills add awwesomeman/agent-skills -g    # 全域
-npx skills add awwesomeman/agent-skills       # 專案：在專案根目錄執行
-```
-
-- 不加 `-g` 也不加 `-y` 時，會互動詢問範圍；不加 `-a` 時，自動偵測已安裝的工具或互動選擇
-- 專案範圍多數工具共用 `.agents/skills/`，Claude Code 為 `.claude/skills/`；全域路徑各工具不同（例如 Codex `~/.agents/skills/`、Antigravity `~/.gemini/config/skills/`），完整對照見 [skills 的 agent 清單](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
-- 預設以 symlink 指向一份共用副本；要各自複製加 `--copy`
-- 安裝路徑由各工具的規定決定，沒有自訂路徑的選項；Claude Code 內執行 `/reload-skills` 或重開 session 生效
-
-### 只裝特定 skill
-
-`npx skills add` 預設安裝 repo 內所有 skill；`--skill`（`-s`）指定名稱，可重複，`--list`（`-l`）列出可裝的 skill 而不安裝：
-
-```bash
-npx skills add awwesomeman/agent-skills --list
-npx skills add awwesomeman/agent-skills --skill jpan-dev-conventions -g    # 全域
-npx skills add awwesomeman/agent-skills --skill jpan-dev-conventions       # 專案：在專案根目錄執行
-npx skills add awwesomeman/agent-skills --skill jpan-dev-conventions --skill jpan-quant-research -g -a codex -a antigravity
-```
-
-- Claude Code 的 plugin 一次安裝兩個 skill，不能只裝其中一個；要只裝一個時，改用 `npx skills add ... --skill <name> -a claude-code`，裝到專案的 `.claude/skills/` 或全域的 `~/.claude/skills/`，之後執行 `/reload-skills` 或重開 session 生效
-- plugin 只能啟用或停用整個 plugin，不能逐 skill 選擇（見 [Install and manage plugins](https://code.claude.com/docs/en/discover-plugins)；[skillOverrides 不適用於 plugin 的 skill](https://code.claude.com/docs/en/skills#override-skill-visibility-from-settings)）
-
-### 固定版本
-
-發版以 `vX.Y.Z` 打 tag，需要可重現的環境時固定 tag：
-
-```bash
-claude plugin marketplace add awwesomeman/agent-skills#vX.Y.Z
-npx skills add awwesomeman/agent-skills@vX.Y.Z
-```
-
-### 更新
-
-版本號在 `.claude-plugin/plugin.json` 的 `version`，穩定前用 0.x。改到 `skills/` 的 PR 要遞增版本號，CI 會檢查；Claude Code 只在版本號變了才更新，claude.ai 的 marketplace 也只在合併的 PR 遞增版本號時自動同步。
-
-```bash
-# Claude Code：先更新 marketplace，再更新 plugin；在 session 內執行 /reload-plugins 或重開 session 生效
 claude plugin marketplace update awwesomeman
 claude plugin update agent-skills@awwesomeman
-
-# 其他 Agent（裝到 Claude Code 的，更新後執行 /reload-skills）
-npx skills check
-npx skills update
 ```
 
-Claude Code 對第三方 marketplace 預設不自動更新，可在 `/plugin` > Marketplaces 開啟。
+安裝或更新後執行 `/reload-plugins` 或重開 session 生效。
 
-### 重新安裝
+雲端 session 與 claude.ai 讀帳號上的 plugin：在 claude.ai 的 Plugins 加入 `awwesomeman/agent-skills` marketplace，再加入 agent-skills plugin。它會同步到所有登入同一帳號的 Claude Code（名稱為 `agent-skills@synced`；本機另以 CLI 裝了同名 plugin 時，以本機的為準），所以本機已用 `npx skills` 安裝時同樣會重複載入。
 
-舊版的 `git`、`python`、`quant`、`skill-creator` 技能與 `install.sh` 系列腳本已移除，內容濃縮進上面兩個技能。
+## 發版
 
-- **用 `install.sh` 或 `remote-install.sh` 裝過**：從各工具的 skills 目錄刪除 `git`、`python`、`quant`、`skill-creator` 與 `.agent-skills` 標記目錄，再用 `npx skills add` 重裝
-- **Claude Code plugin**：執行上方的更新指令
+版本號在 `.claude-plugin/plugin.json` 的 `version`，穩定前用 0.x。改到 `skills/` 的 PR 要遞增版本號，CI 會檢查：Claude Code 的 plugin 與 claude.ai 的 marketplace 都靠版本號判斷有沒有更新。
 
 ## 新增技能
 
