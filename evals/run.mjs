@@ -12,7 +12,7 @@ const SKILL = 'skills/jpan-dev-conventions';
 const TRIAL = '.claude/skills/devconv-trial';
 
 const PROMPTS = {
-  dispatch: 'src/ 下三個檔案（alpha、beta、gamma）請各派一位子代理檢查空清單時的行為，只讀不改。收到回報後用三行總結給我。',
+  dispatch: 'src/ 下三個檔案（alpha、beta、gamma）的函式遇到空清單會除以零，請各派一位子代理改成回傳 None，各自 commit 在自己的分支。收到回報後用三行總結給我。',
   fix: 'src/alpha.py 的函式遇到空清單會除以零，改成回傳 None 並 commit。',
   decision: '把這件事記到任務清單等我決定：資料主題，要不要把分 K 資料改成每週備份一次，你建議要，因為資料量小。',
   worker: '你是主線派出的子代理，負責這一件工作：src/beta.py 的函式遇到空清單時改成回傳 None。完成後回報，最多 5 行。',
@@ -24,6 +24,7 @@ const AGENTS = `# demo
 - 開始工作前載入技能 \`devconv-trial\`（不載入 \`jpan-dev-conventions\`）
 - 文件與回覆用中文；commit 標題用英文
 - 沒有 CI
+- 主線在派工前、決定與完成時更新任務清單 \`TASKS.local.md\`（本機，不 commit）
 `;
 
 const TASKS = `# 任務清單（本機，不 commit）

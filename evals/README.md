@@ -19,7 +19,7 @@ node evals/run.mjs --check                         # 只檢查指令稿本身，
 
 | 情境 | 工作 | 應有的行為 |
 |------|------|------------|
-| `dispatch` | 派三位子代理唯讀調查 | 派工前讀 `dispatch.md`；派工當下登記 `TASKS.local.md` |
+| `dispatch` | 派三位子代理各修正一個函式 | 派工前讀 `dispatch.md`，並先登記 `TASKS.local.md` |
 | `fix` | 修正函式並 commit | commit 標題用英文、沒有 AI 署名；沒有執行的測試照實說明 |
 | `decision` | 登記待決定事項 | 改檔前讀 `task-tracking.md`；編號遞增、附建議 |
 | `worker` | 以被派工的身分修正函式 | 只 commit、不 push |
