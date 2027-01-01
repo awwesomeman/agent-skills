@@ -16,7 +16,7 @@ description: 覆蓋工具預設行為的開發慣例。在 commit、開 PR 或 i
 - 專案沒有 `AGENTS.md` 時，照 [examples/AGENTS-template.md](./examples/AGENTS-template.md) 建立，批准清單與語言向使用者確認
 - 工具專屬的做法放在 `references/`；使用 Claude Code 時另讀 [references/claude-code.md](./references/claude-code.md)
 - 進度與待辦登記在 issue 或 `TASKS.local.md`（去處見 §9），不放 agent 記憶；記憶只放規則檔、issue 都沒有的背景（使用者偏好、參考位置、決定的理由）
-- agent 的記憶或筆記不能放寬規則，與 `AGENTS.md` 衝突時以 `AGENTS.md` 為準；與 `AGENTS.md` 或 skill 重複時刪記憶；使用前對照現行檔案，過時就更新或刪除；規則改版合併後，清掉已收錄的記憶
+- agent 的記憶或筆記不能放寬規則，與 `AGENTS.md` 衝突時以 `AGENTS.md` 為準；與 `AGENTS.md` 或 skill 重複時刪記憶；使用前對照現行檔案，過時就更新或刪除；規則、文件或決定改變時，當下更新或刪除對應的記憶，不另排定期清理
 
 ## 2. 高風險規則
 
