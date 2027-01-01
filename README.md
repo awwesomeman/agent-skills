@@ -90,7 +90,7 @@ claude plugin update agent-skills@awwesomeman
 
 ## 發版
 
-版本號在 `.claude-plugin/plugin.json` 的 `version`，穩定前用 0.x。改到 `skills/` 的 PR 要遞增版本號，CI 會檢查：Claude Code 的 plugin 與 claude.ai 的 marketplace 都靠版本號判斷有沒有更新。
+版本號在 `.claude-plugin/plugin.json` 的 `version`，穩定前用 0.x；每個 `SKILL.md` 的 `metadata.version` 與它相同，供已安裝的技能辨識版本。改到 `skills/` 的 PR 要遞增版本號，CI 會檢查：Claude Code 的 plugin 與 claude.ai 的 marketplace 都靠版本號判斷有沒有更新。
 
 ## 新增技能
 
