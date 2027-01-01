@@ -4,7 +4,7 @@
 
 ## 指令檔與子代理
 
-- [AGENTS.md 載入規則](https://code.claude.com/docs/en/memory#agents-md)：有 `CLAUDE.md` 或 `CLAUDE.local.md` 時不載入 `AGENTS.md`；repo 只放 `AGENTS.md`
+- [AGENTS.md 載入規則](https://code.claude.com/docs/en/memory#agents-md)：有 `CLAUDE.md` 或 `CLAUDE.local.md` 時不載入 `AGENTS.md`；新專案只放 `AGENTS.md`，已有 `CLAUDE.md` 的 repo 照現有安排
 - [子代理啟動時載入的內容](https://code.claude.com/docs/en/sub-agents#what-loads-at-startup)：Explore、Plan 不載入專案指令檔；派它們時把規則寫進 prompt
 - 子代理的模型與思考程度怎麼設見 [agent-tools.md](./agent-tools.md)
 - 子代理的 worktree 用 Agent 工具的 `isolation: "worktree"`（[Subagents](https://code.claude.com/docs/en/sub-agents)），沒有改動會自動清掉
