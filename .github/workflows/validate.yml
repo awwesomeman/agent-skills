@@ -9,6 +9,22 @@ permissions:
   contents: read
 
 jobs:
+  # The scenarios call a model, so CI only checks that the runner itself works.
+  evals-runner:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: node evals/run.mjs --check
+
   validate:
     runs-on: ubuntu-latest
     steps:
