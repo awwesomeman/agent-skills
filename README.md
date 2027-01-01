@@ -6,7 +6,7 @@
 
 | Skill | 何時載入 | 內容 |
 |-------|----------|------|
-| [jpan-dev-conventions](./skills/jpan-dev-conventions/SKILL.md) | commit、開 PR、審查合併、派子代理、寫文件、回報與引用、不可逆或公開的動作之前 | 底線與適用方式、不加 AI 署名、一個 PR 一個 commit、批准與安全、實作與審查、查證與來源、文件寫法、任務追蹤（附 `TASKS.local.md` 範本）；`references/` 放派工細節（分派、額度、模型分級）、任務清單格式與標籤、供應商模型文件連結、各派工工具（Claude Code、Codex CLI、agy）指定模型與思考程度的方法，以及 Claude Code 的工具備註 |
+| [jpan-dev-conventions](./skills/jpan-dev-conventions/SKILL.md) | commit、開 PR、審查合併、派子代理、寫文件、回報與引用、不可逆或公開的動作之前 | 底線與適用方式、不加 AI 署名、一個 PR 一個 commit、批准與安全、實作與審查、查證與來源、文件寫法、任務追蹤（附 `TASKS.local.md` 範本）；`references/` 放派工細節（分派、額度、模型分級）、文件寫法、任務清單格式與標籤、供應商模型文件連結、各派工工具（Claude Code、Codex CLI、agy）指定模型與思考程度的方法，以及 Claude Code 的工具備註 |
 | [jpan-quant-research](./skills/jpan-quant-research/SKILL.md) | 設計實驗、測試因子或策略、寫回測或特徵程式、回報研究結果之前 | 訊號與策略分兩層、硬規則（時點與資料、成交與成本、試驗與判定）、分階段驗證、忠於原方法、預測評估 |
 
 技能的規則分兩級：標為「底線」或「硬規則」的必須遵守，其餘是建議的預設，條件不具備時採用最接近的做法並在回報註明。repo 的 `AGENTS.md` 放該 repo 專屬的規定（批准者、上限、標籤、語言），也可把任何一項建議改成強制；與技能不同時以 `AGENTS.md` 為準，但別人的 repo 不能放寬底線。必須每次生效的規則（例如不加 AI 署名）也應寫進 `AGENTS.md`，因為技能要由模型決定是否載入。
