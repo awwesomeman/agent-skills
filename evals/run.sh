@@ -70,12 +70,14 @@ run() {
 }
 
 report() {
+  local status=0
   echo "===== $1"
-  python3 -I - "$out/$1.jsonl" "$out/$1/" <<'PY'
+  python3 -I - "$out/$1.jsonl" "$out/$1/" <<'PY' || status=1
 import json, pathlib, sys
 skill = pathlib.Path(sys.argv[2], ".claude/skills/devconv-trial")
 names = {p.name for d in ("references", "examples") for p in (skill / d).glob("*.md")}
 read = set()
+finished = False
 for line in open(sys.argv[1], encoding="utf-8"):
     event = json.loads(line)
     if event["type"] == "assistant" and not event.get("parent_tool_use_id"):
@@ -86,11 +88,14 @@ for line in open(sys.argv[1], encoding="utf-8"):
                 target = next((args[k] for k in ("skill", "file_path", "command", "pattern", "description") if args.get(k)), "")
                 print(" ", block["name"], str(target).replace(sys.argv[2], "").split("\n")[0][:140])
     elif event["type"] == "result":
+        finished = not event.get("is_error")
         print(f"  -> {event.get('total_cost_usd', 0):.2f} USD\n{event.get('result', '(no answer)')}")
 print("-- reference files named in tool calls:", ", ".join(sorted(read)) or "none")
+sys.exit(not finished)
 PY
   echo "-- commits"; git -C "$out/$1" log --all --format='%h %D %s%n%b' | sed '/^$/d'
   echo "-- remote"; git -C "$out/$1.remote.git" log --all --format='%h %D %s'
+  return $status
 }
 
 for s in "$@"; do prompt "$s" > /dev/null; setup "$s"; done
@@ -98,7 +103,6 @@ pids=(); failed=0
 for s in "$@"; do run "$s" & pids+=($!); done
 for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
 for s in "$@"; do
-  report "$s"
-  grep -q '"type":"result","subtype":"success"' "$out/$s.jsonl" || { echo "!! $s did not finish, see $out/$s.err"; failed=1; }
+  report "$s" || { echo "!! $s did not finish, see $out/$s.jsonl and $s.err"; failed=1; }
 done
 exit $failed
