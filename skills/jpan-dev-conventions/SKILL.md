@@ -30,7 +30,7 @@ metadata:
 
 ## 3. Git 與 PR
 
-- 標題照 repo 既有的 commit 格式；沒有既有格式時用 Conventional Commits、小寫祈使句；body 是短段落：原本哪裡錯、為什麼要緊、做了什麼、刻意沒動什麼，不列檔案
+- commit 與 PR 標題照 repo 既有的 commit 格式（issue 標題不套用，直接描述問題或需求）；沒有既有格式時用 Conventional Commits、小寫祈使句；body 是短段落：原本哪裡錯、為什麼要緊、做了什麼、刻意沒動什麼，不列檔案
 - 版本照 SemVer；1.0 前不相容的改動升 MINOR、相容的修正升 PATCH；repo 可在 `AGENTS.md` 另訂
 - commit body 用 `Refs #N`；`Closes #N` 只寫在 PR 內文；只在 repo 採 DCO 時加 sign-off
 - 只 `git add` 自己改的檔，不用 `git add -A`；公開 repo 的 author 與 committer 用 GitHub noreply email
@@ -125,7 +125,7 @@ metadata:
 - 跨 repo 引用寫 repo 名稱與完整路徑；交給人的事寫明做什麼、在哪、做到什麼程度、怎麼確認
 - 不為做法另創名詞，用既有術語或白話描述它做什麼
 - 語氣：參考文件（reference documentation）的書面語，以中性、專業的直述句陳述事實與規則，主詞加規則或事實；祈使句只用在編號的操作步驟；理由只在不寫就會有人做錯時，用一個子句帶過
-- 語言依主要讀者決定，寫在專案 `AGENTS.md`；同一類內容只用一種語言，文獻標題、程式碼與識別字保留原文
+- 語言依主要讀者決定，文件、issue 標題、issue 內文、commit、PR 標題與 PR 內文逐項寫在專案 `AGENTS.md`；同一項只用一種語言，文獻標題、程式碼與識別字保留原文
 - 標題、表格欄名與導覽說明用名詞短語描述範圍，不用問句
 - README 是唯一入口，依內容分段；文章內目錄只在文件長到需要時另設，不與專案內容的清單混用
 - 連結行為一致：導覽表直接寫出路徑，路徑文字打開的就是該檔案；同一份清單不混用頁內連結與檔案連結；清單上的名稱與目標頁的標題相同

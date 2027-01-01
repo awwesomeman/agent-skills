@@ -2,7 +2,7 @@
 
 本檔列本 repo 的規則，與 `jpan-dev-conventions` 衝突時以本檔為準。
 
-- 文件用中文；commit 用英文，PR 內文用中文
+- 文件、issue 標題與內文、PR 內文用中文；commit 與 PR 標題用英文
 - 範圍：技能只放換專案、換工具、換一代模型都成立的慣例；repo 或平台專屬的值（repo 名稱、標籤是否可用、門檻、日期）放各專案的
   `AGENTS.md`；各工具的派工機制與層級名稱放 `references/`，選哪個模型與思考程度、子代理定義放各專案
 - 改到 `skills/` 的 PR 要調高 `.claude-plugin/plugin.json` 的 `version`（CI 會檢查）：新增、刪除或改變規則意思（使用者的 agent 行為會變）升 MINOR，只改措辭、錯字或連結升 PATCH
