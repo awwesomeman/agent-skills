@@ -2,7 +2,7 @@
 name: jpan-quant-research
 description: 量化研究與回測的紀律。在設計實驗、測試因子或策略、撰寫回測或特徵程式、選參數、或回報研究結果之前使用。
 metadata:
-  version: "0.9.0"
+  version: "0.10.0"
 ---
 
 # 量化研究紀律 (Quant Research)
