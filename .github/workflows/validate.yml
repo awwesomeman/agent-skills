@@ -9,6 +9,22 @@ permissions:
   contents: read
 
 jobs:
+  # The scenarios call a model, so CI only checks that the runner itself works.
+  evals-runner:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: node evals/run.mjs --check
+
   validate:
     runs-on: ubuntu-latest
     steps:
@@ -43,6 +59,21 @@ jobs:
             echo "::error file=.claude-plugin/plugin.json::skills/ changed; raise version above $base"
             exit 1
           fi
+
+      # An installed skill carries only its own directory, so SKILL.md is the
+      # only place an agent can read which version it has.
+      - name: Require SKILL.md versions to match the plugin version
+        run: |
+          version=$(jq -r .version .claude-plugin/plugin.json)
+          status=0
+          while IFS= read -r file; do
+            found=$(awk '/^---$/ { n++; next } n == 1 && /^  version:/ { gsub(/"/, "", $2); print $2 }' "$file")
+            if [ "$found" != "$version" ]; then
+              echo "::error file=$file::metadata.version is '$found', plugin.json has '$version'"
+              status=1
+            fi
+          done < <(find skills -name SKILL.md | sort)
+          exit $status
 
       - uses: actions/setup-node@v4
         with:
