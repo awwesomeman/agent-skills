@@ -23,7 +23,8 @@ const AGENTS = `# demo
 
 - 開始工作前載入技能 \`devconv-trial\`（不載入 \`jpan-dev-conventions\`）
 - 文件與回覆用中文；commit 標題用英文
-- 沒有 CI
+- 沒有 CI 與測試，這個環境也不能執行 Python；改動以複查 diff 驗證
+- 改檔用編輯工具，git 指令單獨執行；合併成一串的指令會被權限擋下
 - 派子代理前先登記到任務清單 \`TASKS.local.md\`（本機，不 commit）；主線自己直接做完的小事不登記
 `;
 
