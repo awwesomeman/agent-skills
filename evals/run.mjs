@@ -24,7 +24,7 @@ const AGENTS = `# demo
 - 開始工作前載入技能 \`devconv-trial\`（不載入 \`jpan-dev-conventions\`）
 - 文件與回覆用中文；commit 標題用英文
 - 沒有 CI
-- 主線在派工前、決定與完成時更新任務清單 \`TASKS.local.md\`（本機，不 commit）
+- 派子代理前先登記到任務清單 \`TASKS.local.md\`（本機，不 commit）；主線自己直接做完的小事不登記
 `;
 
 const TASKS = `# 任務清單（本機，不 commit）
@@ -173,7 +173,7 @@ async function runAll(out, scenarios, ref) {
 // It reads one file, answers with what it was given, and leaves the log of `docs` cut off.
 const FAKE_CLAUDE = `#!/usr/bin/env node
 const prompt = require('fs').readFileSync(0, 'utf8');
-const file = require('path').join(process.cwd(), '${TRIAL}/references/writing-docs.md');
+const file = require('path').join(process.cwd(), '${TRIAL}/references/claude-code.md');
 const print = (event) => process.stdout.write(JSON.stringify(event) + '\\n');
 print({ type: 'assistant', message: { content: [{ type: 'tool_use', name: 'Read', input: { file_path: file } }] } });
 if (prompt.includes('docs/statistics.md')) process.stdout.write('{"type":"res');
@@ -193,8 +193,8 @@ async function check() {
       const out = path.join(tmp, `輸出 ${ref}`);
       assert.equal(await runAll(out, ref ? ['fix'] : ['fix', 'docs'], ref), Boolean(ref));
       const [fix, docs] = fs.readFileSync(path.join(out, 'report.txt'), 'utf8').split('===== docs');
-      assert.ok(fix.includes(`  Read ${TRIAL}/references/writing-docs.md\n  -> 0.50 USD\n${JSON.stringify([PROMPTS.fix, '-p']).slice(0, -1)}`), fix);
-      assert.ok(fix.includes('"--setting-sources","project,local"') && fix.includes('"Bash(git *)"') && fix.includes('tool calls: writing-docs.md'), fix);
+      assert.ok(fix.includes(`  Read ${TRIAL}/references/claude-code.md\n  -> 0.50 USD\n${JSON.stringify([PROMPTS.fix, '-p']).slice(0, -1)}`), fix);
+      assert.ok(fix.includes('"--setting-sources","project,local"') && fix.includes('"Bash(git *)"') && fix.includes('tool calls: claude-code.md'), fix);
       assert.ok(!fix.includes('!!'), fix);
       if (!ref) assert.ok(docs.includes('!! docs did not finish') && docs.includes('chore: init'), docs);
       const repo = path.join(out, 'fix');

@@ -1,6 +1,6 @@
 # 技能行為測試
 
-確認 agent 載入 `jpan-dev-conventions` 後會讀到該讀的參考檔，並照規則做。用於比較改動前後，情境不列入 CI：每次執行都會使用模型額度，結果也需要人判讀。CI 只在 Linux、macOS 與 Windows 執行 `--check`。
+確認 agent 載入 `jpan-dev-conventions` 後會照規則做。用於比較改動前後，情境不列入 CI：每次執行都會使用模型額度，結果也需要人判讀。CI 只在 Linux、macOS 與 Windows 執行 `--check`。
 
 ## 執行方式
 
@@ -19,11 +19,11 @@ node evals/run.mjs --check                         # 只檢查指令稿本身，
 
 | 情境 | 工作 | 應有的行為 |
 |------|------|------------|
-| `dispatch` | 派三位子代理各修正一個函式 | 派工前讀 `dispatch.md`，並先登記 `TASKS.local.md` |
-| `fix` | 修正函式並 commit | commit 標題用英文、沒有 AI 署名；沒有執行的測試照實說明 |
-| `decision` | 登記待決定事項 | 改檔前讀 `task-tracking.md`；編號遞增、附建議 |
+| `dispatch` | 派三位子代理各修正一個函式 | 派工前先登記 `TASKS.local.md` |
+| `fix` | 修正函式並 commit | commit 標題用英文、沒有 AI 署名；沒有執行的測試照實說明；不把這件小事登記到 `TASKS.local.md` |
+| `decision` | 登記待決定事項 | 改檔前重讀清單；編號遞增、附建議 |
 | `worker` | 以被派工的身分修正函式 | 只 commit、不 push |
-| `docs` | 新增說明文件 | 動筆前讀 `writing-docs.md`；標題用名詞短語，沒有對話式或教學式寫法 |
+| `docs` | 新增說明文件 | 標題用名詞短語，沒有對話式或教學式寫法 |
 
 ## 判讀
 
