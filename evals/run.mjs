@@ -113,6 +113,8 @@ function run(out, scenario) {
 function summarize(log, repo, references) {
   const lines = [];
   const read = new Set();
+  const denied = []; // includes the calls of subagents
+  const models = new Set();
   const base = `${repo.replaceAll('\\', '/')}/`;
   let finished = false;
   for (const line of log.split('\n').filter(Boolean)) {
@@ -132,12 +134,18 @@ function summarize(log, repo, references) {
         const target = (key === 'file_path' ? value.replaceAll('\\', '/') : value).replaceAll(base, '');
         lines.push(`  ${name} ${target.slice(0, 140)}`);
       }
+    } else if (event.type === 'assistant') {
+      models.add(event.message.model);
+    } else if (event.subtype === 'permission_denied') {
+      denied.push(event.tool_name);
     } else if (event.type === 'result') {
       finished = !event.is_error;
       lines.push(`  -> ${(event.total_cost_usd ?? 0).toFixed(2)} USD`, event.result ?? '(no answer)');
     }
   }
   lines.push(`-- reference files named in tool calls: ${[...read].sort().join(', ') || 'none'}`);
+  lines.push(`-- calls denied by permissions: ${denied.length ? `${denied.length} (${denied.join(', ')})` : 'none'}`);
+  lines.push(`-- subagent models: ${[...models].sort().join(', ') || 'none'}`);
   return { text: lines.join('\n'), finished };
 }
 
@@ -171,12 +179,14 @@ async function runAll(out, scenarios, ref) {
 }
 
 // The whole run with a stand-in for claude, in a path with a space and non-ASCII characters.
-// It reads one file, answers with what it was given, and leaves the log of `docs` cut off.
+// It reads one file, has a subagent's edit denied, answers with what it was given, and leaves the log of `docs` cut off.
 const FAKE_CLAUDE = `#!/usr/bin/env node
 const prompt = require('fs').readFileSync(0, 'utf8');
 const file = require('path').join(process.cwd(), '${TRIAL}/references/claude-code.md');
 const print = (event) => process.stdout.write(JSON.stringify(event) + '\\n');
 print({ type: 'assistant', message: { content: [{ type: 'tool_use', name: 'Read', input: { file_path: file } }] } });
+print({ type: 'assistant', parent_tool_use_id: 'sub', message: { model: 'small', content: [{ type: 'tool_use', name: 'Edit', input: {} }] } });
+print({ type: 'system', subtype: 'permission_denied', tool_name: 'Edit' });
 if (prompt.includes('docs/statistics.md')) process.stdout.write('{"type":"res');
 else print({ type: 'result', is_error: false, total_cost_usd: 0.5, result: JSON.stringify([prompt, ...process.argv.slice(2)]) });
 `;
@@ -196,6 +206,7 @@ async function check() {
       const [fix, docs] = fs.readFileSync(path.join(out, 'report.txt'), 'utf8').split('===== docs');
       assert.ok(fix.includes(`  Read ${TRIAL}/references/claude-code.md\n  -> 0.50 USD\n${JSON.stringify([PROMPTS.fix, '-p']).slice(0, -1)}`), fix);
       assert.ok(fix.includes('"--setting-sources","project,local"') && fix.includes('"Bash(git *)"') && fix.includes('tool calls: claude-code.md'), fix);
+      assert.ok(fix.includes('-- calls denied by permissions: 1 (Edit)\n-- subagent models: small\n'), fix);
       assert.ok(!fix.includes('!!'), fix);
       if (!ref) assert.ok(docs.includes('!! docs did not finish') && docs.includes('chore: init'), docs);
       const repo = path.join(out, 'fix');
